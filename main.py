@@ -17,6 +17,9 @@ Patch test first: spray a little on the inner elbow, wait 24 hours, and do not w
 
 
 def main() -> None:
+    """Write the entry, guarding the 1-800 character gate first."""
+    assert 1 <= len(ENTRY) <= 800, f"entry is {len(ENTRY)} chars, gate is 1-800"
+    assert ENTRY.strip(), "entry must not be only whitespace"
     # The grader reads /output/entry.txt; fall back to a local folder
     # when /output is not writable (e.g. testing on a laptop).
     out_dir = "/output"
